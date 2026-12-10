@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つづみ全国大会ガイド</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: #f4f6fa;
+    color: #1b2a4a;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 14px 48px; }
+
+  /* ===== ヒーロー ===== */
+  .hero {
+    background: linear-gradient(160deg, #1b2a4a 0%, #24365e 70%, #2c4472 100%);
+    color: #fff;
+    margin: 0 -14px;
+    padding: 26px 20px 22px;
+    border-bottom: 6px solid #f2762e;
+  }
+  .hero .kicker { font-size: 14px; letter-spacing: .04em; opacity: .85; }
+  .hero h1 { font-size: 30px; line-height: 1.3; margin: 8px 0 4px; }
+  .hero h1 .date { color: #ffb37a; }
+  .hero .sub { font-size: 16px; opacity: .95; }
+  .hero .lead { margin-top: 14px; font-size: 16px; }
+  .hero .venue {
+    margin-top: 16px;
+    background: rgba(255,255,255,.12);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 16px;
+  }
+  .hero .venue b { font-size: 18px; }
+
+  .keypoints {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .keypoints .kp {
+    flex: 1;
+    background: #fff;
+    color: #1b2a4a;
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .keypoints .kp .label { font-size: 13px; color: #5a6a8a; }
+  .keypoints .kp .time { font-size: 22px; font-weight: 700; color: #e05f14; line-height: 1.25; }
+  .keypoints .kp .note { font-size: 13px; }
+
+  /* ===== ナビ ===== */
+  nav.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 0 4px;
+  }
+  nav.chips a {
+    background: #fff;
+    border: 2px solid #1b2a4a;
+    color: #1b2a4a;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  /* ===== セクション共通 ===== */
+  section { margin-top: 30px; }
+  h2 {
+    font-size: 22px;
+    border-left: 8px solid #f2762e;
+    padding-left: 10px;
+    margin-bottom: 14px;
+    line-height: 1.35;
+  }
+  h2 .small { display: block; font-size: 14px; color: #5a6a8a; font-weight: 400; }
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 1px 4px rgba(27,42,74,.08);
+  }
+
+  /* ===== 1日の流れ ===== */
+  .timeline { list-style: none; }
+  .timeline li {
+    display: flex;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #d5dbe8;
+  }
+  .timeline li:last-child { border-bottom: none; }
+  .timeline .t {
+    flex: 0 0 92px;
+    font-weight: 700;
+    font-size: 18px;
+    color: #e05f14;
+    text-align: right;
+    line-height: 1.4;
+  }
+  .timeline .what { flex: 1; }
+  .timeline .what b { font-size: 18px; }
+  .timeline .what .desc { display: block; font-size: 15px; color: #44557a; }
+  .timeline li.deadline {
+    background: #fff3e8;
+    border: 2px solid #f2762e;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 6px 0;
+  }
+  .timeline li.deadline .t { color: #c24e08; }
+  .timeline li.deadline .desc { color: #7a4a22; }
+
+  /* ===== 持ち物 ===== */
+  .checklist { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .checklist li {
+    background: #f4f6fa;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+  .checklist li b { display: block; font-size: 16px; }
+  .checklist li span { font-size: 14px; color: #44557a; }
+  .checklist li::before { content: "☐ "; color: #f2762e; font-weight: 700; }
+  .note {
+    margin-top: 12px;
+    background: #fff3e8;
+    border-left: 6px solid #f2762e;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 16px;
+  }
+
+  /* ===== 試合表 ===== */
+  .match {
+    background: #fff;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 4px rgba(27,42,74,.08);
+    border-left: 8px solid #c9d3e6;
+  }
+  .match .head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .match .pid {
+    background: #1b2a4a; color: #fff; font-weight: 700;
+    border-radius: 8px; padding: 1px 10px; font-size: 16px;
+  }
+  .match .when { font-weight: 700; font-size: 17px; }
+  .match .badge {
+    background: #e05f14; color: #fff; font-size: 13px; font-weight: 700;
+    border-radius: 999px; padding: 2px 10px;
+  }
+  .match .badge.live { background: #1b7a43; }
+  .match .card-line { font-size: 18px; font-weight: 700; margin-top: 4px; line-height: 1.45; }
+  .match .cond { font-size: 15px; color: #44557a; }
+  .match.raiders { border-left-color: #f2762e; background: #fff8f1; }
+  .match.raiders .pid { background: #e05f14; }
+
+  /* ===== つづみの進み方 ===== */
+  .paths { list-style: none; }
+  .paths li {
+    padding: 10px 0;
+    border-bottom: 1px dashed #d5dbe8;
+    font-size: 17px;
+  }
+  .paths li:last-child { border-bottom: none; }
+  .paths .arrow { color: #e05f14; font-weight: 700; }
+
+  /* ===== トーナメント表 ===== */
+  .bracket-note { font-size: 15px; color: #44557a; margin-bottom: 14px; }
+  .round-label {
+    font-weight: 700;
+    color: #fff;
+    background: #1b2a4a;
+    display: inline-block;
+    padding: 3px 14px;
+    border-radius: 999px;
+    font-size: 15px;
+    margin: 18px 0 10px;
+  }
+  .round-label:first-of-type { margin-top: 0; }
+  .bmatch {
+    background: #fff;
+    border: 2px solid #c9d3e6;
+    border-radius: 14px;
+    padding: 12px 16px;
+  }
+  .bmatch .head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .bmatch .pid {
+    background: #1b2a4a; color: #fff; font-weight: 700;
+    border-radius: 8px; padding: 1px 10px; font-size: 16px;
+  }
+  .bmatch .when { font-weight: 700; }
+  .bmatch .badge {
+    background: #1b7a43; color: #fff; font-size: 13px; font-weight: 700;
+    border-radius: 999px; padding: 2px 10px;
+  }
+  .bmatch .teams { font-size: 18px; font-weight: 700; margin-top: 4px; line-height: 1.5; }
+  .bmatch .teams .vs { color: #8a97b5; font-weight: 400; font-size: 15px; }
+  .bmatch .sub { font-size: 15px; color: #44557a; }
+  .bmatch.raiders { border-color: #f2762e; border-width: 3px; background: #fff8f1; }
+  .bmatch.raiders .pid { background: #e05f14; }
+  .bmatch.final { border-color: #1b2a4a; border-width: 3px; }
+  .connector {
+    text-align: center;
+    color: #8a97b5;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 4px 0;
+    line-height: 1.4;
+  }
+  .connector .arr { display: block; font-size: 22px; color: #f2762e; line-height: 1.1; }
+  .connector.gray .arr { color: #8a97b5; }
+  .feed-note {
+    font-size: 15px;
+    color: #44557a;
+    background: #eef1f8;
+    border-radius: 10px;
+    padding: 8px 14px;
+    margin-top: 8px;
+  }
+
+  /* ===== チームプロフィール ===== */
+  .team {
+    background: #fff;
+    border: 2px solid #d5dbe8;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .team .area { font-size: 14px; color: #5a6a8a; font-weight: 700; }
+  .team h3 { font-size: 20px; margin: 2px 0 6px; line-height: 1.4; }
+  .team p { font-size: 16px; }
+  .team.strong { background: #fff6d9; border-color: #f2762e; border-width: 3px; }
+  .team.home { border-color: #1b2a4a; border-width: 3px; background: #eef1f8; }
+
+  /* ===== 応援メモ ===== */
+  .memo { list-style: none; }
+  .memo li { padding: 10px 0; border-bottom: 1px dashed #d5dbe8; }
+  .memo li:last-child { border-bottom: none; }
+  .memo b { font-size: 18px; }
+  .memo .desc { display: block; font-size: 16px; color: #33456b; }
+
+  .closing {
+    margin-top: 34px;
+    background: linear-gradient(160deg, #e05f14, #f2762e);
+    color: #fff;
+    border-radius: 16px;
+    padding: 24px 18px;
+    text-align: center;
+  }
+  .closing .big { font-size: 24px; font-weight: 700; line-height: 1.5; }
+  .closing .small { margin-top: 8px; font-size: 16px; }
+
+  footer {
+    margin-top: 26px;
+    font-size: 13px;
+    color: #8a97b5;
+    text-align: center;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 大会概要 ===== -->
+  <header class="hero">
+    <p class="kicker">2026年度 日本フラッグフットボール選手権 ／ 小学生低学年部門</p>
+    <h1><span class="date">12/13（日）</span><br>つづみの全国大会ガイド</h1>
+    <p class="sub">静岡レイダーキッズ ・ 東海地区代表 ・ 小学1年生</p>
+    <p class="lead">東海大会1位で全国へ。つづみは東海大会で1位になって、全国大会の切符をつかみました。お兄ちゃんの聡一郎は東海大会2位で、今回は応援で一緒に来ます。</p>
+    <div class="venue">
+      <b>大井ホッケー競技場 サブピッチ</b><br>
+      東京都大田区東海1-2-1<br>
+      開場は朝7:00です。
+    </div>
+    <div class="keypoints">
+      <div class="kp"><div class="label">開会式</div><div class="time">8:30</div></div>
+      <div class="kp"><div class="label">つづみの初戦</div><div class="time">10:00</div><div class="note">コート④</div></div>
+      <div class="kp"><div class="label">決勝／閉会式</div><div class="time">15:00</div><div class="note">閉会式 15:50</div></div>
+    </div>
+  </header>
+
+  <nav class="chips">
+    <a href="#flow">当日の流れ</a>
+    <a href="#matches">試合表</a>
+    <a href="#teams">出場チーム</a>
+    <a href="#memo">応援メモ</a>
+  </nav>
+
+  <!-- ===== 1日の流れ ===== -->
+  <section id="flow">
+    <h2>1日の流れ<span class="small">朝から夜まで</span></h2>
+    <div class="card">
+      <ul class="timeline">
+        <li>
+          <div class="t">4:00</div>
+          <div class="what"><b>起床</b><span class="desc">早起きの日。暖かくして出発準備</span></div>
+        </li>
+        <li>
+          <div class="t">4:45</div>
+          <div class="what"><b>おうち出発</b><span class="desc">車で東名経由、大井へ（計画）</span></div>
+        </li>
+        <li class="deadline">
+          <div class="t">5:45</div>
+          <div class="what"><b>遅くとも 5:45 出発</b><span class="desc">これを過ぎると開会式 8:30 に間に合わない限界<br>※ 所要時間は最悪2時間36分＋会場での移動10分で逆算。計画の4:45出発とは別物です。</span></div>
+        </li>
+        <li>
+          <div class="t">7:00–7:15</div>
+          <div class="what"><b>会場到着</b><span class="desc">7:00開場。着いたら着替えと準備</span></div>
+        </li>
+        <li>
+          <div class="t">8:30</div>
+          <div class="what"><b>開会式</b></div>
+        </li>
+        <li>
+          <div class="t">10:00</div>
+          <div class="what"><b>つづみの初戦 ― コート④</b><span class="desc">詳しくは試合表へ</span></div>
+        </li>
+        <li>
+          <div class="t">15:00</div>
+          <div class="what"><b>決勝戦</b></div>
+        </li>
+        <li>
+          <div class="t">15:50</div>
+          <div class="what"><b>閉会式・表彰式</b></div>
+        </li>
+        <li>
+          <div class="t">16:50</div>
+          <div class="what"><b>撤収</b><span class="desc">おつかれさま。気をつけて帰ろう</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 持ち物 ===== -->
+  <section id="items">
+    <h2>持ち物チェック<span class="small">出発前にみんなで確認</span></h2>
+    <div class="card">
+      <ul class="checklist">
+        <li><b>トレーニングシューズ</b><span>スパイクは禁止です</span></li>
+        <li><b>ポケットなしパンツ</b><span>テープで塞いだものも不可</span></li>
+        <li><b>ユニフォーム（白・黒の両方）</b><span>白と黒、両方を持っていく</span></li>
+        <li><b>水・お茶</b><span>フィールド内で飲めるのはこの2つだけ</span></li>
+        <li><b>カップラーメンとお湯</b><span>お昼用</span></li>
+        <li><b>防寒着</b></li>
+        <li><b>救急用品・着替え</b></li>
+        <li><b>タオル・雨具</b><span>雨でも試合はあります（雨天決行）</span></li>
+      </ul>
+      <p class="note">ボール・ビブスの貸し出しはありません。忘れ物がないか、出発前にみんなでチェックしましょう。</p>
+    </div>
+  </section>
+
+  <!-- ===== 試合表 ===== -->
+  <section id="matches">
+    <h2>試合表<span class="small">トーナメント表 ― 低学年部門 全12試合</span></h2>
+
+    <div class="match raiders">
+      <div class="head"><span class="pid">P1</span><span class="when">10:00・コート④</span><span class="badge">つづみの初戦</span></div>
+      <div class="card-line">静岡レイダーキッズ vs 道北スポーツLab RUYKERS</div>
+      <div class="cond">初戦 ― つづみたちの最初の試合</div>
+    </div>
+    <div class="match">
+      <div class="head"><span class="pid">P2</span><span class="when">10:00・コート③</span></div>
+      <div class="card-line">三田桜JETS vs 沖縄フットボールアカデミー</div>
+      <div class="cond">初戦</div>
+    </div>
+    <div class="match">
+      <div class="head"><span class="pid">P3</span><span class="when">11:00・コート③</span></div>
+      <div class="card-line">岡山サニーズ vs ユナイテッドセントラル エース</div>
+      <div class="cond">初戦</div>
+    </div>
+    <div class="match">
+      <div class="head"><span class="pid">P4</span><span class="when">11:00・コート④</span></div>
+      <div class="card-line">草津リトルパンサーズA vs マッスル糸島</div>
+      <div class="cond">初戦</div>
+    </div>
+    <div class="match raiders">
+      <div class="head"><span class="pid">P5</span><span class="when">12:00・コート④</span></div>
+      <div class="card-line">P1の勝者 vs TFFA Charlie</div>
+      <div class="cond">P1で勝ったチームが、シードのTFFA Charlieと対戦</div>
+    </div>
+    <div class="match">
+      <div class="head"><span class="pid">P6</span><span class="when">12:00・コート①</span><span class="badge live">ライブ配信あり</span></div>
+      <div class="card-line">P2の勝者 vs P3の勝者</div>
+      <div class="cond">P2とP3で勝ったチーム同士 ― ライブ配信あり</div>
+    </div>
+    <div class="match raiders">
+      <div class="head"><span class="pid">P7</span><span class="when">13:00・コート①</span><span class="badge live">ライブ配信あり</span></div>
+      <div class="card-line">P4の勝者 vs P5の勝者</div>
+      <div class="cond">P4とP5で勝ったチーム同士 ― 準決勝 ― ライブ配信あり</div>
+    </div>
+    <div class="match">
+      <div class="head"><span class="pid">P8</span><span class="when">13:00・コート④</span></div>
+      <div class="card-line">P1の敗者 vs P2の敗者</div>
+      <div class="cond">初戦で負けたチーム同士</div>
+    </div>
+    <div class="match">
+      <div class="head"><span class="pid">P9</span><span class="when">14:00・コート④</span></div>
+      <div class="card-line">P3の敗者 vs P4の敗者</div>
+      <div class="cond">初戦で負けたチーム同士</div>
+    </div>
+    <div class="match">
+      <div class="head"><span class="pid">P10</span><span class="when">14:00・コート③</span><span class="badge">3位決定戦</span></div>
+      <div class="card-line">P6の敗者 vs P7の敗者</div>
+      <div class="cond">準決勝（P6・P7）で負けたチーム同士</div>
+    </div>
+    <div class="match raiders">
+      <div class="head"><span class="pid">P11</span><span class="when">15:00・コート③</span><span class="badge">決勝</span></div>
+      <div class="card-line">P6の勝者 vs P7の勝者</div>
+      <div class="cond">準決勝（P6・P7）で勝ったチーム同士</div>
+    </div>
+    <div class="match">
+      <div class="head"><span class="pid">P12</span><span class="when">15:00・コート④</span><span class="badge">5位決定戦</span></div>
+      <div class="card-line">P8の勝者 vs P9の勝者</div>
+      <div class="cond">P8とP9で勝ったチーム同士</div>
+    </div>
+
+    <p class="note"><b>注意：P5で負けたら、そこで大会終了です。</b>P5で負けたチームには順位決定戦がありません。TFFA CharlieはP5が初戦なので、負けたら1試合だけで終わります。</p>
+  </section>
+
+  <!-- ===== つづみの進み方 ===== -->
+  <section id="paths">
+    <h2>つづみの進み方<span class="small">どうなったら次はどこ？</span></h2>
+    <div class="card">
+      <ul class="paths">
+        <li><b>P1で勝つ</b> <span class="arrow">→</span> <b>P5へ</b>（12:00・コート④ vs TFFA Charlie）</li>
+        <li><b>P1で負ける</b> <span class="arrow">→</span> <b>P8へ</b>（13:00・コート④）。勝てば5位決定戦 P12（15:00）、負ければ終了</li>
+        <li><b>P1で勝ち、P5でも勝つ</b> <span class="arrow">→</span> <b>P7へ</b>（13:00・コート① ― ライブ配信あり）。勝てば決勝 P11（15:00）、負ければ3位決定戦 P10（14:00）</li>
+        <li><b>P1で勝ち、P5で負ける</b> <span class="arrow">→</span> <b>終了</b>（順位決定戦はありません）</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ===== 出場チーム ===== -->
+  <section id="teams">
+    <h2>出場チーム プロフィール<span class="small">全9チーム（黄色は強豪）</span></h2>
+
+    <div class="team home">
+      <div class="area">静岡県静岡市 ・ 東海代表</div>
+      <h3>静岡レイダーキッズ</h3>
+      <p>静岡県内唯一の小学生フラッグフットボールチーム。東海大会1位で全国進出。つづみ（小学1年生・背番号8）が出場します。お兄ちゃんの聡一郎は東海大会2位で、今回は応援で一緒に来ます。</p>
+    </div>
+
+    <div class="team">
+      <div class="area">北海道 ・ 東川町・旭川市エリア</div>
+      <h3>道北スポーツLab RUYKERS</h3>
+      <p><strong>2024年の全国大会で3位。</strong>モットーは「日本一失敗できるチーム」。つづみたちの初戦（P1）の相手です。</p>
+    </div>
+
+    <div class="team strong">
+      <div class="area">東京都 ・ 南関東代表（シード）</div>
+      <h3>TFFA Charlie</h3>
+      <p>Tokyo Flag Football Academy。トライアウト制の選抜アカデミーで、P5から登場するシードチームです。<strong>南関東予選は3試合全勝、120得点。</strong></p>
+    </div>
+
+    <div class="team strong">
+      <div class="area">東京都中央区（月島・佃地区）・ 南関東代表</div>
+      <h3>ユナイテッドセントラル エース</h3>
+      <p><strong>昨年度（2025年度）の低学年部門チャンピオン。</strong>ディフェンディング王者です。レイダーキッズと当たるとしたら決勝のP11（15:00・コート③）。</p>
+    </div>
+
+    <div class="team">
+      <div class="area">兵庫県三田市 ・ 関西代表</div>
+      <h3>三田桜JETS</h3>
+      <p>三田市を拠点とするチーム。初戦P2で沖縄と対戦します。</p>
+    </div>
+
+    <div class="team strong">
+      <div class="area">滋賀県草津市 ・ 関西代表</div>
+      <h3>草津リトルパンサーズA</h3>
+      <p><strong>昨年度の低学年部門準優勝</strong>の強豪。小学生部門にもA・Bの2チームを送る名門です。レイダーキッズが勝ち進めば、準決勝のP7（13:00・コート①）で対戦。</p>
+    </div>
+
+    <div class="team">
+      <div class="area">岡山県 ・ 中国四国代表</div>
+      <h3>岡山サニーズ</h3>
+      <p>中国地区予選を勝ち上がって出場。初戦P3で王者ユナイテッドセントラル エースと対戦します。</p>
+    </div>
+
+    <div class="team">
+      <div class="area">福岡県糸島市 ・ 九州代表</div>
+      <h3>マッスル糸島</h3>
+      <p>糸島市を拠点とするチーム。初戦P4で草津リトルパンサーズAと対戦します。</p>
+    </div>
+
+    <div class="team">
+      <div class="area">沖縄県北谷町 ・ 沖縄代表</div>
+      <h3>沖縄フットボールアカデミー</h3>
+      <p>沖縄でフラッグフットボールを広めているアカデミー。小学生部門にも出場します。</p>
+    </div>
+  </section>
+
+  <!-- ===== 応援メモ ===== -->
+  <section id="memo">
+    <h2>応援メモ</h2>
+    <div class="card">
+      <ul class="memo">
+        <li>
+          <b>聡一郎は応援で同行します。</b>
+          <span class="desc">東海大会2位 ― あと一歩でした。今日は妹の応援です。</span>
+        </li>
+        <li>
+          <b>写真・動画は自分の席から。</b>
+          <span class="desc">三脚と大型望遠レンズは禁止です。</span>
+        </li>
+        <li>
+          <b>ライブ配信はコート①の試合だけ。</b>
+          <span class="desc">P6（12:00）とP7（13:00）が配信されます。つづみ達がP5に勝てば、次のP7はライブ配信で見られます。初戦P1とP5はコート④、決勝P11はコート③なので配信はありません ― 現地でしっかり見届けましょう。</span>
+        </li>
+        <li>
+          <b>雨でも試合はあります（雨天決行）。</b>
+          <span class="desc">防寒と雨の準備も忘れずに。</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="closing">
+    <div class="big">がんばれ、つづみ！<br>がんばれ、レイダーキッズ！</div>
+    <div class="small">12月13日（日）10:00 コート④ ― 初戦から全力で応援しよう</div>
+  </div>
+
+  <footer>
+    大会要項 Ver.4.02（2026-12-09付）をもとに、家族向けに分かりやすくまとめました。細かい競技ルールは載せていません。<br>
+    つづみの全国大会ガイド ／ 2026年度 日本フラッグフットボール選手権 小学生低学年部門
+  </footer>
+
+</div>
+</body>
+</html>
